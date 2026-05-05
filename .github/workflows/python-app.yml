@@ -1,0 +1,44 @@
+name: python test ci
+
+# Trigger the workflow on any push events or pull requests to the main or other branch
+on: #trigger on
+    push: # event
+      branches: 
+        - main
+        # - '*' # trigger on any branch
+        # - staging
+        # - develop
+        # - production
+
+    pull_request:
+      branches:
+        - main  
+        # - '*' # trigger on any branch
+        # - staging
+        # - develop
+        # - production
+
+jobs:
+  test: # build, test, deploy
+    runs-on: ubuntu-latest # windows-latest, macos-latest
+    steps:
+    
+    # Step 1: Checkout the code in the repository
+    - name: Checkout the code 
+      uses: actions/checkout@v2
+
+    # Step 2: Set up Python environment
+    - name: Set up Python 3.8
+      uses: actions/setup-python@v2
+      with:
+        python-version: 3.8
+    
+    # Step 3: Install dependencies
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+ 
+    # Step 4: Run tests
+    - name: Run tests
+      run: pytest test.py  
